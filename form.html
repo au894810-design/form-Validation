@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <h1>Create<br/>Account</h1>
+        <p>Join us today and get started with your new journey.</p>
+      </div>
+      <div class="decorative-circle c1"></div>
+      <div class="decorative-circle c2"></div>
+    </div>
+
+    <!-- Right Panel: Form -->
+    <div class="right-panel">
+      <form id="registrationForm" novalidate>
+
+        <div class="form-header">
+          <span class="step-label">New Registration</span>
+          <h2>Your Details</h2>
+        </div>
+
+        <!-- Row 1: First Name + Last Name -->
+        <!-- Row 0: Prefix -->
+        <div class="form-row prefix-row">
+          <div class="field-group">
+            <label>Prefix / Title</label>
+            <div class="prefix-group">
+              <label class="radio-label">
+                <input type="radio" name="prefix" value="Mr." />
+                <span>Mr.</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="prefix" value="Mrs." />
+                <span>Mrs.</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="prefix" value="Ms." />
+                <span>Ms.</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="prefix" value="Dr." />
+                <span>Dr.</span>
+              </label>
+            </div>
+            <span class="error-msg" id="err-prefix"></span>
+          </div>
+        </div>
+
+        <!-- Row 1: First Name + Last Name -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="John" />
+            <span class="error-msg" id="err-firstName"></span>
+          </div>
+          <div class="field-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Doe" />
+            <span class="error-msg" id="err-lastName"></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Username + DOB -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="john_doe" />
+            <span class="error-msg" id="err-username"></span>
+          </div>
+          <div class="field-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" />
+            <span class="error-msg" id="err-dob"></span>
+          </div>
+        </div>
+
+        <!-- Row 3: Email + Contact -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" />
+            <span class="error-msg" id="err-email"></span>
+          </div>
+          <div class="field-group">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" placeholder="+91 99999 99999" />
+            <span class="error-msg" id="err-contact"></span>
+          </div>
+        </div>
+
+        <!-- Row 4: Age + Gender -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder="21" min="1" max="120" readonly />
+            <span class="error-msg" id="err-age"></span>
+          </div>
+          <div class="field-group">
+            <label>Gender</label>
+            <div class="gender-group">
+              <label class="radio-label">
+                <input type="radio" name="gender" value="male" />
+                <span>Male</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="female" />
+                <span>Female</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="other" />
+                <span>Other</span>
+              </label>
+            </div>
+            <span class="error-msg" id="err-gender"></span>
+          </div>
+        </div>
+
+        <!-- Row 5: Password + Confirm Password -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="password">Password</label>
+            <div class="pw-wrapper">
+              <input type="password" id="password" placeholder="Min. 8 characters" />
+              <button type="button" class="toggle-pw" data-target="password">👁</button>
+            </div>
+            <span class="error-msg" id="err-password"></span>
+          </div>
+          <div class="field-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="pw-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Re-enter password" />
+              <button type="button" class="toggle-pw" data-target="confirmPassword">👁</button>
+            </div>
+            <span class="error-msg" id="err-confirmPassword"></span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-footer">
+          <button type="submit" class="btn-submit">
+            <span>Create Account</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <p class="signin-link">Already have an account? <a href="#">Sign in</a></p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

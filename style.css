@@ -1,0 +1,359 @@
+/* =====================
+   RESET & BASE
+======================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  background: #0d0d0d;
+}
+
+/* =====================
+   PAGE LAYOUT
+======================== */
+.page-wrapper {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =====================
+   LEFT PANEL
+======================== */
+.left-panel {
+  width: 32%;
+  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+.brand-icon {
+  font-size: 2.2rem;
+  color: #e2b96f;
+  margin-bottom: 1.2rem;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.brand h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.brand p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 220px;
+}
+
+/* Decorative Circles */
+.decorative-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  background: #e2b96f;
+}
+.c1 {
+  width: 300px;
+  height: 300px;
+  bottom: -80px;
+  right: -80px;
+}
+.c2 {
+  width: 160px;
+  height: 160px;
+  top: 40px;
+  right: 30px;
+}
+
+/* =====================
+   RIGHT PANEL
+======================== */
+.right-panel {
+  width: 68%;
+  background: #f5f4f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 3rem;
+  overflow: hidden;
+}
+
+/* =====================
+   FORM STRUCTURE
+======================== */
+form {
+  width: 100%;
+  max-width: 780px;
+}
+
+.form-header {
+  margin-bottom: 1.4rem;
+}
+
+.step-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e2b96f;
+}
+
+.form-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: #1a1a2e;
+  margin-top: 0.2rem;
+}
+
+/* Rows */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.6rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Field Group */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #444;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.52rem 0.9rem;
+  border: 1.5px solid #d8d5cd;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+input.invalid {
+  border-color: #e05c5c;
+  box-shadow: 0 0 0 3px rgba(224, 92, 92, 0.1);
+}
+
+input[readonly] {
+  background: #eeecea;
+  color: #666;
+  cursor: default;
+}
+
+/* Password wrapper */
+.pw-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pw-wrapper input {
+  padding-right: 2.4rem;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #888;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Gender Radio */
+.gender-group {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.45rem 0;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #333;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.radio-label input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #0f3460;
+  cursor: pointer;
+}
+
+/* Error messages */
+.error-msg {
+  font-size: 0.7rem;
+  color: #e05c5c;
+  min-height: 14px;
+  font-weight: 400;
+}
+
+/* =====================
+   FOOTER
+======================== */
+.form-footer {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  box-shadow: 0 4px 18px rgba(15, 52, 96, 0.3);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(15, 52, 96, 0.45);
+  background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+}
+
+.btn-submit:active {
+  transform: translateY(0px);
+}
+
+.signin-link {
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.signin-link a {
+  color: #0f3460;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.signin-link a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   SUCCESS STATE
+======================== */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13,13,13,0.65);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-overlay.show {
+  display: flex;
+}
+
+.success-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  text-align: center;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.success-box .checkmark {
+  font-size: 3rem;
+  margin-bottom: 0.6rem;
+}
+
+.success-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #1a1a2e;
+  margin-bottom: 0.4rem;
+}
+
+.success-box p {
+  color: #777;
+  font-size: 0.9rem;
+}
+/* Prefix Row */
+.prefix-row {
+  grid-template-columns: 1fr;
+}
+
+.prefix-group {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  flex-wrap: wrap;
+}
